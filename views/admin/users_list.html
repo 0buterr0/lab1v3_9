@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Адмін: користувачі{% endblock %}
+{% block content %}
+<h1>Користувачі / Чорний список</h1>
+<table class="grid">
+  <thead><tr><th>#</th><th>Логін</th><th>Статус</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.username }}</td>
+      <td>{% if u.blacklisted %}<span class="error">У чорному списку</span>{% else %}OK{% endif %}</td>
+      <td>
+        <form method="post" action="/admin/users/{{ u.id }}/blacklist" class="inline">
+          <button type="submit">
+            {% if u.blacklisted %}Розблокувати{% else %}У чорний список{% endif %}
+          </button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">Немає клієнтів</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

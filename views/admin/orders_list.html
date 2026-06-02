@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Адмін: замовлення{% endblock %}
+{% block content %}
+<h1>Усі замовлення</h1>
+<table class="grid">
+  <thead><tr><th>#</th><th>Клієнт</th><th>Товар</th><th>К-сть</th><th>Сума</th><th>Статус</th><th>Дата</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr>
+      <td>{{ o.id }}</td>
+      <td>{{ o.username }}</td>
+      <td>{{ o.product_name }}</td>
+      <td>{{ o.quantity }}</td>
+      <td>{{ "%.2f"|format(o.total_price) }} грн</td>
+      <td>{{ o.status }}</td>
+      <td>{{ o.created_at }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7">Замовлень немає</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Адмін: товари{% endblock %}
+{% block content %}
+<h1>Управління товарами</h1>
+<p><a href="/admin/products/new" class="btn">+ Новий товар</a></p>
+<table class="grid">
+  <thead><tr><th>#</th><th>Назва</th><th>Опис</th><th>Ціна</th><th>Запас</th><th></th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.description }}</td>
+      <td>{{ "%.2f"|format(p.price) }}</td>
+      <td>{{ p.stock }}</td>
+      <td>
+        <a href="/admin/products/{{ p.id }}/edit">Редагувати</a>
+        <form method="post" action="/admin/products/{{ p.id }}/delete" class="inline"
+              onsubmit="return confirm('Видалити товар?');">
+          <button type="submit" class="link">Видалити</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">Немає товарів</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

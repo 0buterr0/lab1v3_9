@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Мої замовлення{% endblock %}
+{% block content %}
+<h1>Мої замовлення</h1>
+{% if message == "created" %}<p class="info">Замовлення створено.</p>{% endif %}
+{% if message == "paid" %}<p class="info">Замовлення оплачено.</p>{% endif %}
+{% if message == "already" %}<p class="info">Це замовлення вже оплачене або скасоване.</p>{% endif %}
+
+{% if not orders %}
+  <p>У вас ще немає замовлень. <a href="/products">Перейти до каталогу</a>.</p>
+{% else %}
+  <table class="grid">
+    <thead><tr><th>#</th><th>Товар</th><th>К-сть</th><th>Сума</th><th>Статус</th><th>Дата</th><th></th></tr></thead>
+    <tbody>
+    {% for o in orders %}
+      <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.product_name }}</td>
+        <td>{{ o.quantity }}</td>
+        <td>{{ "%.2f"|format(o.total_price) }} грн</td>
+        <td>{{ o.status }}</td>
+        <td>{{ o.created_at }}</td>
+        <td>
+          {% if o.status == "new" %}
+            <form method="post" action="/orders/{{ o.id }}/pay" class="inline">
+              <button type="submit">Оплатити</button>
+            </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

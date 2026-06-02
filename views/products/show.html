@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<h1>{{ product.name }}</h1>
+<p>{{ product.description }}</p>
+<p><strong>Ціна:</strong> {{ "%.2f"|format(product.price) }} грн</p>
+<p><strong>В наявності:</strong> {{ product.stock }} шт.</p>
+
+{% if current_user and not current_user.is_admin %}
+  {% if current_user.blacklisted %}
+    <p class="error">Ви у чорному списку, замовлення недоступні.</p>
+  {% elif product.stock <= 0 %}
+    <p class="error">Немає в наявності.</p>
+  {% else %}
+    <form method="post" action="/orders" class="card form">
+      <input type="hidden" name="product_id" value="{{ product.id }}">
+      <label>Кількість<input type="number" name="quantity" min="1" max="{{ product.stock }}" value="1" required></label>
+      <button type="submit">Оформити замовлення</button>
+    </form>
+  {% endif %}
+{% elif not current_user %}
+  <p><a href="/login?next=/products/{{ product.id }}">Увійдіть</a> щоб оформити замовлення.</p>
+{% endif %}
+<p><a href="/products">← Назад до каталогу</a></p>
+{% endblock %}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Інтернет-магазин{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo"><a href="/">🛒 Лаба-Шоп</a></div>
+  <nav>
+    <a href="/products">Каталог</a>
+    {% if current_user %}
+      <a href="/orders">Мої замовлення</a>
+      {% if current_user.is_admin %}
+        <a href="/admin/products">Адмін: товари</a>
+        <a href="/admin/users">Адмін: користувачі</a>
+        <a href="/admin/orders">Адмін: замовлення</a>
+      {% endif %}
+      <span class="user">👤 {{ current_user.username }}</span>
+      <form method="post" action="/logout" class="inline">
+        <button type="submit" class="link">Вийти</button>
+      </form>
+    {% else %}
+      <a href="/login">Увійти</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+<footer class="container small">Лабораторна робота №1, варіант 9.</footer>
+</body>
+</html>

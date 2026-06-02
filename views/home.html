@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Ласкаво просимо!</h1>
+<p>Перегляньте <a href="/products">каталог товарів</a> і оформіть замовлення.</p>
+{% if not current_user %}
+  <p>Для оформлення замовлень потрібно <a href="/login">увійти</a>.</p>
+{% endif %}
+{% endblock %}
